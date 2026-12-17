@@ -1,0 +1,15 @@
+/* 7. instrument — gallery 12 (dot-matrix) (+ .telemetry 13) */
+:root {
+  --bg: #2a2420; --bg-page: radial-gradient(120% 80% at 20% 0%, #d7b48c 0%, #8a6a52 35%, #3a2f29 70%, #1c1816 100%);
+  --surface: #1b1b1b; --surface-2: #242424; --line: rgba(255,255,255,.06);
+  --text: #e9e6e1; --muted: #8d8a85; --off: #3a3a3a;
+  --accent: #ff4a1c; --accent-2: #ff8a5c; --support: #38d27a;
+  --accent-grad: linear-gradient(90deg, #ff4a1c, #ff8a5c);
+  --radius-card: 22px; --radius-pill: 999px;
+  --shadow-card: 0 1px 0 rgba(255,255,255,.07) inset, 0 30px 50px -20px rgba(0,0,0,.65);
+  --font-display: "Doto", "Geist Mono", var(--font-fa); --font-body: "Geist Mono", "JetBrains Mono", var(--font-fa); --font-label: "Geist Mono", var(--font-fa);
+  --font-fa: "Vazirmatn", sans-serif;
+}
+.telemetry { --bg-page: #000; --surface: transparent; --text: #fff; --muted: #9a9a9a; --off: #2e2e2e;
+  --accent: #e10600; --accent-2: #ff4d4d; --font-display: "Inter Tight", "Barlow", var(--font-fa);
+  --font-body: "Inter Tight", var(--font-fa); --font-label: "Inter Tight", var(--font-fa); --shadow-card: none; }

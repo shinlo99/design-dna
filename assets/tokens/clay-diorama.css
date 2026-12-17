@@ -1,0 +1,13 @@
+/* 2. clay-diorama — gallery 03 */
+:root {
+  --bg: #efe8e1; --bg-page: radial-gradient(120% 90% at 30% 10%, #f6f1ec, #e9e1d8);
+  --surface: #f7f2ec; --surface-2: #ffffff; --surface-dark: #34302e; --line: rgba(60, 40, 30, .08);
+  --text: #2b2522; --muted: #7b6f68;
+  --accent: #c4562b; --accent-2: #e3a26f; --support: #d9703a;
+  --accent-grad: linear-gradient(135deg, #e3a26f, #c4562b);
+  --radius-card: 30px; --radius-tile: 22px; --radius-pill: 999px;
+  --shadow-card: -6px -6px 16px rgba(255,255,255,.85), 10px 14px 30px rgba(120, 80, 50, .18);
+  --shadow-press: inset 3px 3px 8px rgba(120,80,50,.18), inset -3px -3px 8px rgba(255,255,255,.8);
+  --font-display: "Plus Jakarta Sans", "Nunito Sans", var(--font-fa); --font-body: "Plus Jakarta Sans", var(--font-fa); --font-label: "Plus Jakarta Sans", var(--font-fa);
+  --font-fa: "Vazirmatn", sans-serif;
+}

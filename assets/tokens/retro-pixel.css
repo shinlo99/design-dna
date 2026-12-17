@@ -1,0 +1,14 @@
+/* 5. retro-pixel — gallery 07 */
+:root {
+  --bg: #1b1747;
+  --bg-page: linear-gradient(#2a2563 1px, transparent 1px) 0 0 / 24px 24px, linear-gradient(90deg, #2a2563 1px, transparent 1px) 0 0 / 24px 24px, #1b1747;
+  --surface: #f4ead2; --surface-2: #5b45b8; --line: #141233;
+  --text: #f4ead2; --text-on-paper: #141233; --muted: #b9b3e6;
+  --accent: #ff7a2f; --accent-2: #1fb5a6; --support: #ffc93c;
+  --accent-grad: linear-gradient(90deg, #ff7a2f, #ffc93c);
+  --radius-card: 0; --radius-pill: 0;
+  --shadow-card: 4px 4px 0 #141233; --border-px: 3px solid #141233;
+  --font-display: "Press Start 2P", "Silkscreen", var(--font-fa); --font-body: "VT323", "IBM Plex Mono", var(--font-fa); --font-label: "Silkscreen", var(--font-fa);
+  --font-fa: "Vazirmatn", sans-serif;
+}
+img.pixel, canvas.pixel { image-rendering: pixelated; }

@@ -1,0 +1,18 @@
+/* 1. twilight-vista — gallery 01, 08, 09 (+ .ember 02, .calm 14) */
+:root {
+  --bg: #16111c; --bg-2: #221a2b; --bg-page: linear-gradient(180deg, #16111c, #221a2b);
+  --surface: rgba(42, 33, 51, .72); --surface-2: #2f2539; --line: rgba(255, 255, 255, .07);
+  --text: #f3e9e2; --muted: #9c8fa3;
+  --accent: #f5a54a; --accent-2: #ffc94d; --support: #3fd0c9;
+  --accent-grad: linear-gradient(90deg, #e2774d, #f5a54a, #ffc94d);
+  --sky: linear-gradient(180deg, #3a1d3f 0%, #5b2a4e 35%, #e2774d 72%, #ffc94d 100%);
+  --radius-card: 18px; --radius-pill: 999px;
+  --shadow-card: 0 1px 0 rgba(255,255,255,.05) inset, 0 24px 48px -16px rgba(0,0,0,.55);
+  --glow: 0 0 40px rgba(255, 180, 80, .35);
+  --font-display: "Sora", "Outfit", var(--font-fa); --font-body: "Inter", var(--font-fa); --font-label: "Inter", var(--font-fa);
+  --font-fa: "Estedad", "Vazirmatn", sans-serif;
+}
+.ember { --bg: #1c1416; --bg-page: radial-gradient(120% 80% at 50% 35%, #ff6a2a 0%, #b8321a 35%, #2a1416 70%, #141015 100%);
+  --accent: #e8501e; --accent-2: #ffd9a0; --text: #fff1e6; --muted: #d9a58e; }
+.calm { --bg: #16304f; --bg-page: #1d3557; --surface: #24406a; --text: #f4f7fb; --muted: #9fb3cc;
+  --accent: #f08a32; --sky: linear-gradient(180deg, #9fd3e6, #f8d38a); }

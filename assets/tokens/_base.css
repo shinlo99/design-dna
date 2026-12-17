@@ -1,0 +1,27 @@
+/* design-dna shared base. Import first, then one family file. Every family file
+   defines the same variable names, so components work with any family. */
+:root {
+  --space-1: 4px; --space-2: 8px; --space-3: 12px; --space-4: 16px;
+  --space-5: 24px; --space-6: 32px; --space-7: 48px; --space-8: 72px;
+  --label-size: 11px; --label-track: .12em;
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  /* spring approximations (CSS linear()). Use real springs (motion/framer) in JS when available. */
+  --spring-soft: linear(0, .009, .035 2.1%, .141 4.4%, .723 12.9%, .938 16.7%, 1.017 19.4%, 1.067, 1.077 24.8%, 1.059 28.1%, 1.01 33.7%, .993 38.4%, .997 50%, 1);
+  --spring-snappy: linear(0, .029 1.6%, .123 3.5%, .651 10.6%, .862 14.1%, 1.002 17.7%, 1.046 20.4%, 1.051 22.8%, 1.004 32%, .997 41%, 1);
+  --dur-1: 160ms; --dur-2: 280ms; --dur-3: 520ms; --dur-4: 900ms;
+  --font-fa: "Vazirmatn", "Estedad", system-ui, sans-serif;
+}
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+body { margin: 0; background: var(--bg-page, var(--bg)); color: var(--text); font-family: var(--font-body); }
+:lang(fa), [dir="rtl"] { font-family: var(--font-fa); line-height: 1.85; }
+/* Every family's font stacks end with var(--font-fa), so Persian glyphs fall back per character to the
+   Persian face while Latin words keep the family's display font. */
+[dir="rtl"] .label, [dir="rtl"] .chip { letter-spacing: 0; text-transform: none; }
+html, body { overflow-x: clip; } /* rotating HUD arcs / bleeding art must never cause sideways scroll */
+.num { font-variant-numeric: tabular-nums; font-feature-settings: "tnum"; }
+.label { font: 600 var(--label-size)/1.2 var(--font-label); letter-spacing: var(--label-track); text-transform: uppercase; color: var(--muted); }
+[dir="rtl"] .label { font-size: calc(var(--label-size) + 1px); }
+.unit { font-size: .5em; font-weight: 500; margin-inline-start: .08em; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }

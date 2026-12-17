@@ -1,0 +1,109 @@
+/* design-dna component styles. Work with any family token file (same variable names).
+   Copy what you need into the project; in React/Tailwind, port these as component classes. */
+
+/* ---------- surfaces ---------- */
+.card {
+  background: var(--surface); border-radius: var(--radius-card); box-shadow: var(--shadow-card);
+  padding: var(--space-5); position: relative; isolation: isolate;
+  border: 1px solid var(--line);
+}
+.card--dark { background: var(--surface-dark); color: var(--text-on-dark, #fff); }
+.card--glass { background: var(--surface); backdrop-filter: blur(18px) saturate(1.2); -webkit-backdrop-filter: blur(18px) saturate(1.2); }
+.card--lift { transition: transform var(--dur-3) var(--spring-soft), box-shadow var(--dur-3) var(--ease-out); }
+.card--lift:hover { transform: translateY(-4px); }
+.card--press:active { transform: scale(.97); transition-duration: var(--dur-1); }
+
+/* clay / neumorphic (clay-diorama) */
+.card--clay { background: var(--surface); border: 0; box-shadow: var(--shadow-card); }
+.card--clay:active { box-shadow: var(--shadow-press); }
+
+/* chamfered (crimson-collectible). Outline drawn by a pseudo layer because clip-path eats borders. */
+.card--chamfer { border: 0; border-radius: 0; clip-path: var(--clip-card); background: var(--line); padding: 1px; box-shadow: none; }
+.card--chamfer > .card__in { clip-path: var(--clip-card); background: var(--bg); padding: var(--space-5); height: 100%; }
+.card--chamfer.is-active > .card__in { background: var(--surface-2); color: var(--text-on-light); }
+
+/* OS window (retro-pixel) */
+.window { background: var(--surface); color: var(--text-on-paper); border: var(--border-px); box-shadow: var(--shadow-card); border-radius: 0; }
+.window__bar { display: flex; align-items: center; justify-content: space-between; background: var(--surface-2);
+  color: #fff; padding: 6px 10px; font: 12px/1 var(--font-label); letter-spacing: .1em; border-bottom: var(--border-px); }
+.window__bar i { width: 14px; height: 14px; border: 2px solid #141233; background: var(--surface); display: inline-block; margin-inline-start: 4px; }
+
+/* ticket with perforation notches (clay-diorama 03) */
+.ticket { --notch: 14px; display: grid; grid-template-columns: 1fr auto; border-radius: var(--radius-card); overflow: hidden;
+  -webkit-mask: radial-gradient(circle var(--notch) at calc(100% - 120px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at calc(100% - 120px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat;
+          mask: radial-gradient(circle var(--notch) at calc(100% - 120px) 0, #0000 98%, #000) top / 100% 51% no-repeat,
+                radial-gradient(circle var(--notch) at calc(100% - 120px) 100%, #0000 98%, #000) bottom / 100% 51% no-repeat; }
+.ticket__stub { width: 120px; background: var(--accent-grad); border-inline-start: 2px dashed rgba(255,255,255,.5); }
+
+/* torn paper edge (sticker-pop). Put on the paper section. */
+.torn { background: var(--paper); color: var(--text-on-paper);
+  --tear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 12' preserveAspectRatio='none'%3E%3Cpath d='M0 12V5l6 3 7-6 5 4 9-5 6 6 8-4 7 3 6-5 9 5 5-3 8 4 6-6 7 5 9-4 5 3 8-5 6 6 7-3 9 4 5-5 8 3 6-4 7 5 6-3 0 0V12z' fill='black'/%3E%3C/svg%3E");
+  -webkit-mask: var(--tear) top / 100% 14px no-repeat, linear-gradient(#000 0 0) 0 13px / 100% calc(100% - 26px) no-repeat, var(--tear) bottom / 100% 14px no-repeat;
+  mask: var(--tear) top / 100% 14px no-repeat, linear-gradient(#000 0 0) 0 13px / 100% calc(100% - 26px) no-repeat, var(--tear) bottom / 100% 14px no-repeat;
+  padding-block: 40px; }
+.torn > * { position: relative; }
+
+/* sticker: cut-out image with white outline + offset shadow (works on transparent PNG/WebP) */
+.sticker { filter: drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff) drop-shadow(6px 10px 0 rgba(0,0,0,.35)); }
+.wobble:hover { animation: wobble .5s var(--ease-out); }
+@keyframes wobble { 30% { transform: rotate(-3deg) scale(1.03); } 60% { transform: rotate(2deg); } 100% { transform: none; } }
+
+/* ---------- portal (twilight-vista / orbital-hud) ---------- */
+.portal { aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative;
+  box-shadow: 0 0 0 10px #1a1420, 0 0 0 12px rgba(255,255,255,.08), inset 0 0 40px rgba(0,0,0,.6), 0 40px 80px -20px rgba(0,0,0,.7); }
+.portal > img, .portal > svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.portal::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 60px rgba(0,0,0,.55); pointer-events: none; }
+
+/* ---------- instrument pieces ---------- */
+.metric { display: grid; gap: 6px; }
+.metric__value { font: 300 clamp(36px, 5vw, 64px)/1 var(--font-display); font-variant-numeric: tabular-nums; color: var(--text); }
+.metric__delta { font: 600 12px/1 var(--font-label); padding: 5px 9px; border-radius: var(--radius-pill); border: 1px solid currentColor; color: var(--accent); width: max-content; }
+
+.segbar { display: flex; gap: 4px; }
+.segbar > i { flex: 1; height: 8px; border-radius: 4px; background: var(--off, var(--line)); transition: background var(--dur-2) var(--ease-out); }
+.segbar > i.on { background: var(--accent); box-shadow: 0 0 10px color-mix(in srgb, var(--accent) 50%, transparent); }
+.segbar--blocks > i { border-radius: 1px; width: 6px; flex: none; height: 18px; }
+.segbar--dots > i { width: 8px; height: 8px; flex: none; border-radius: 50%; }
+
+.chip { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: var(--radius-pill);
+  font: 600 11px/1 var(--font-label); letter-spacing: .08em; text-transform: uppercase; border: 1px solid var(--line); }
+.chip .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: blink 1.6s infinite; }
+@keyframes blink { 50% { opacity: .25; } }
+
+/* ---------- layout ---------- */
+.bento { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); grid-auto-flow: dense; }
+.bento > .span-2 { grid-column: span 2; } .bento > .row-2 { grid-row: span 2; }
+@media (max-width: 640px) { .bento > .span-2 { grid-column: auto; } }
+
+/* bottom nav with raised center FAB (clay, aurora, mono) */
+.tabbar { display: flex; align-items: center; justify-content: space-around; background: var(--surface);
+  border-radius: var(--radius-pill); padding: 10px 18px; box-shadow: var(--shadow-card); position: relative; }
+.tabbar .fab { width: 64px; height: 64px; border-radius: 50%; display: grid; place-items: center; background: var(--accent);
+  color: #fff; margin-top: -34px; box-shadow: var(--shadow-fab, 0 0 0 8px var(--bg), 0 14px 28px -8px rgba(0,0,0,.35));
+  transition: transform var(--dur-3) var(--spring-snappy); }
+.tabbar .fab:active { transform: scale(.92); }
+
+/* pill segmented control with sliding thumb (set --i and --n on the element) */
+.segmented { --n: 3; --i: 0; position: relative; display: grid; grid-template-columns: repeat(var(--n), 1fr);
+  background: var(--surface); border-radius: var(--radius-pill); padding: 4px; }
+.segmented::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / var(--n));
+  border-radius: inherit; background: var(--accent); transform: translateX(calc(var(--i) * 100%));
+  transition: transform var(--dur-3) var(--spring-soft); }
+[dir="rtl"] .segmented::before { inset: 4px 4px 4px auto; transform: translateX(calc(var(--i) * -100%)); }
+.segmented button { position: relative; z-index: 1; border: 0; background: none; padding: 10px 14px; font: inherit; color: var(--muted); }
+.segmented button[aria-pressed="true"] { color: #fff; }
+
+/* HUD arcs rotate: wrap them so the rotated square SVG's bounding box can't widen the page */
+.hud-wrap { position: absolute; inset: -60px; border-radius: 50%; overflow: clip; pointer-events: none; }
+
+/* ---------- motion helpers ---------- */
+/* .reveal hides content only once dna.js reveal() ran (it adds .dna-js to <html>), so no-JS pages stay visible */
+.dna-js .reveal { opacity: 0; transform: translateY(18px) scale(.98); }
+.dna-js .reveal.in { opacity: 1; transform: none; transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-4) var(--spring-soft); transition-delay: calc(var(--stagger, 0) * 60ms); }
+.float { animation: float 5s var(--ease-in-out) infinite; }
+@keyframes float { 50% { transform: translateY(-8px); } }
+.spin-slow { animation: spin 60s linear infinite; } .spin-slow.rev { animation-direction: reverse; animation-duration: 90s; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.pulse-glow { animation: glow 7s var(--ease-in-out) infinite; }
+@keyframes glow { 50% { filter: drop-shadow(0 0 28px var(--accent-2)) brightness(1.08); } }

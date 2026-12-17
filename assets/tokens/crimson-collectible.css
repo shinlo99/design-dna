@@ -1,0 +1,14 @@
+/* 4. crimson-collectible — gallery 06 */
+:root {
+  --bg: #120607; --bg-page: radial-gradient(60% 50% at 50% 40%, #5a0b10 0%, #2a0a0c 45%, #120607 100%);
+  --surface: rgba(42, 10, 12, .65); --surface-2: #ecebe8; --line: rgba(255, 80, 90, .35);
+  --text: #f4eeee; --text-on-light: #1a0a0b; --muted: #8c6b6c;
+  --accent: #d81e2b; --accent-2: #ff3346; --support: #ecebe8;
+  --accent-grad: linear-gradient(180deg, #ff3346, #a3111c);
+  --chamfer: 14px; --radius-card: 0; --radius-pill: 0;
+  --clip-card: polygon(var(--chamfer) 0, 100% 0, 100% calc(100% - var(--chamfer)), calc(100% - var(--chamfer)) 100%, 0 100%, 0 var(--chamfer));
+  --shadow-card: 0 30px 60px -20px rgba(0,0,0,.7);
+  --glow: 0 0 60px rgba(255, 30, 50, .45);
+  --font-display: "Oswald", "Bebas Neue", var(--font-fa); --font-body: "Inter", var(--font-fa); --font-label: "Oswald", var(--font-fa);
+  --font-fa: "Noto Kufi Arabic", "Vazirmatn", sans-serif;
+}
