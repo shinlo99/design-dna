@@ -5,7 +5,7 @@ mentally, and score honestly. Fix every "no" that is cheap; report the rest. At 
 expected — first drafts almost always fail #1, #4 or #9.
 
 **Squint test** (blur your eyes / look at a 25% scale screenshot)
-1. Is there one obvious focal artwork, and is it real art (not a placeholder, not a stock photo)?
+1. (show and gate pages) Is there one obvious focal artwork, and is it real art (not a placeholder, not a stock photo)?
 2. Is the accent used sparingly — on the few things that matter — and does it come from the art?
 3. Would it sit comfortably next to the gallery images of its family? Which reference does it beat or
    lose to, and why?
@@ -74,6 +74,14 @@ Run these in addition to 1–16. A "no" on S/I/M/V is a redo, not a note.
 29. Matrix checked: dark/light × FA/EN × each placement/size × states (empty, long text, error, loading, hover) × target OS.
     List what was NOT checked.
 
+**A — App screens (F16–F21, `product-ui.md`)** — for show pages skip 31 and 33
+31. Every route has a surface type, and its loudness fits: work = quiet, page = hero + hue + cards, gate = one question.
+32. The complaint was treated as a class: all pages of that level found, fixed and listed.
+33. `hollow`, `weakstate`, `native`, `scale`, `smalltarget` of the audit are empty or explained; `css-dupes.mjs` was read.
+34. Mouse, touch and Tab each get an answer. After a press the element is still the same node, and an opened row stays open.
+35. First paint without a jump; exits animated; waiting shows the outline of the page; second turn as smooth as the first.
+36. Longest names, 0 items, 1 item, 30 items, offline, refused, out of quota: each one looked at.
+
 **P — Presentation (F12)**
 30. Compared side-by-side with the reference/concept; beats it. Concepts shown were animated, genuinely different, and
     in all required modes — not flat widgets.
@@ -89,3 +97,7 @@ dry monochrome with no hero, invented mascots, one layout for every edge, previe
 
 ### §S — native margin pass
 Crop each framed element at 3×, read the pixel distance to the frame, write it in the report if < floor, fix, re-crop.
+
+### Running the matrix
+`node scripts/shots.mjs <url> <out> --pages "/,/#/settings" --widths 390,1360 --themes light,dark --audit` gives one sheet, page errors, what
+sticks out sideways and the audit counts. Then *look* at the sheet: the numbers do not see a dull page.

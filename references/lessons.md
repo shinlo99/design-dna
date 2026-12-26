@@ -2,7 +2,7 @@
 
 Source: all Nava chats, 2026-11-23 → 2026-12-17 (≈ 600 user messages, 40 context summaries, the Dec-9 design
 review, the Dec-13/14 redesign rounds, the side-edge round, the Discord-droplet and game-HUD rounds), plus
-the Tavern Roll rejection (2026-12-09). Nothing here is theory: each rule exists because the user marked a
+the Tavern Roll rejection (2026-12-09) and the Rayka AI platform (2026-12-24 → 26, details in `product-ui.md`). Nothing here is theory: each rule exists because the user marked a
 screenshot, called something "آشغال / ضعیف / خشک / زشته", or asked for the same fix twice.
 
 How to use: read §0 and §1 on **every** build (2 minutes). Read the chapter for the surface you are
@@ -28,7 +28,7 @@ precision without life ("خشک / dry") is rejected too.
 
 ---
 
-## 1. The fifteen failure patterns (ranked by how often they were corrected)
+## 1. The failure patterns (F1–F15 ranked by how often they were corrected; F16–F21 added 2026-12-26)
 
 ### F1 🔁 Text and icons glued to their frame
 *Seen:* 11-24 (twice), 11-25 (×5: "متن به کادر چسبیده"), 12-13, 12-14 (×3), 12-16, droplet panel, side capsule
@@ -87,7 +87,10 @@ separate two groups, give a hero room to breathe, or frame art. Otherwise resize
 it with the thing the user needs there, or shrink the frame. A void near a hero is fine; a void at the end of
 a card is a bug. Different pages get **different sizes by need** (12-13: "سایز های متفاوت با توجه به نیاز"):
 do not force every page into one box; do keep one fixed size per page so the frame does not jump.
-**Check:** "mask test" — cover a module; if you cannot say what the empty area separates, resize.
+*Again:* 12-24 (×2) and 12-25, on three different pages. The shape was always the same: words at one side of a wide box, nothing
+at the other. Fix that worked: a **live picture of the state** on the empty side (`product-ui.md` §4), not wider words.
+**Check:** "mask test" — cover a module; if you cannot say what the empty area separates, resize. Then `hollow` in
+`scripts/spacing-audit.js`: an empty strip wider than 45 % of a card fails.
 
 ### F6 🔁 Dry, flat, "weak" design (no hero, dull colour)
 *Seen:* 12-9 (Home "خیلی ضعیف"), 12-13 ("دیزاین خیلی خشکه… رنگ ها به شدت زنده تر… هیرو سکشن ها جذاب تر"),
@@ -169,6 +172,41 @@ done. List what was **not** verified in the report.
 a console window popping on connect (12-16), tour text unnatural (12-14), "start from the user's goal".
 **Rule:** §9. A path with one primary action; frequent things one click away; features live under the name the
 user would look for; nothing technical (cmd windows, UAC, raw errors) is ever shown.
+
+### F16 🔁 The wrong loudness for the surface
+*Seen:* 12-24 three times in one day: v1 too plain and empty; v2 (textured planets, a hero on every page) "برنامه رو سنگین کنیم الکی یا
+حواس کاربر از اصل کار پرت بشه"; settings as plain rows "نه بخش‌بندی درستی داری نه از کارت‌ها…".
+**Rule:** choose the surface type first (`product-ui.md` §1). A work screen is quiet and flat; settings and admin get hero, hue and cards;
+only show pages get big art. "Every surface has a hero" (§5) does not mean the conversation has one.
+**Check:** every route has a type written beside it.
+
+### F17 🔁 Fixing only what was pointed at
+*Seen:* 12-24 "فقط به اینا بسنده نکن و تمام بخش‌ها خودت چک کن", 12-24 "منظورم فقط این دو بخش نیست", 12-25 "تمام بخش‌های مثل این رو پیدا کن".
+**Rule:** a screenshot is a sample of a class. Name the class, list every page that has it, fix all, and report the list.
+**Check:** `scripts/shots.mjs` over **all** routes; the report names how many pages were found and changed.
+
+### F18 🔁 Nothing answers the hand
+*Seen:* 12-25 "وقتی موس رو می‌برم روی آیکون‌ها انیمیشن و ترنزیشن جذابی نداره… توی گوشی… فراموش نشه".
+**Rule:** every pressable thing answers mouse, finger and keyboard with a move that fits its meaning (`product-ui.md` §5).
+**Check:** walk a page with a mouse, by touch and by Tab; name the answer of each kind of element.
+
+### F19 Motion that the code makes impossible
+*Seen (measured):* whole-page redraws: switches jump, opened rows shut, presses lost; a menu that slides open at each load; menus that close in
+zero frames; 44 animations per streamed line.
+**Rule:** keyed redraw, state before the first paint, exits, outlines while waiting (`product-ui.md` §6–§7). Look here first when something
+"jumps" or "is not smooth"; adding more easing does not help.
+**Check:** after a press the element is the same node (`el.isConnected`); frame times in the second turn, not the first.
+
+### F20 The browser's own look shows through
+*Seen:* 12-25, red arrows on two grey scrollbars: "این بخش‌ها و اسکرول‌ها همشون دیزاینشون متناسب با دیزاین صفحه باشه".
+**Rule:** scrollbars, selects, time/date, checkboxes, focus and selection colours belong to the design, in both themes and every skin.
+**Check:** `native` in the audit is empty.
+
+### F21 One name, two styles
+*Seen (measured):* `.fts`, `.w`, `.lt`, `.pks`, `.is-running`, later `.pcs`, `.svs`, `.pcf`: a price list printed over itself, cards that blink,
+an empty preview, all icons pulsing. It came back with nearly every new module.
+**Rule:** prefix classes by module; before adding one, search for it.
+**Check:** `node scripts/css-dupes.mjs <css folder>` before each visual check.
 
 ---
 
@@ -488,3 +526,10 @@ Matrix (minimum for "done"): **theme (dark/light) × language (EN/FA) × each pl
 | 12-16 | droplet mockups (×3) | "به شدت بد و آشغال" | §11 |
 | 12-16 | droplet stage-1 | below reference; circle too big; no morph | F12, §6.3 |
 | 12-16 | Discord block position, cmd window | "جا به جا… متن به گوشه چسبیده… cmd جذاب نیست" | F1, F15 |
+| 12-24 | AI platform مدار/تابلو v1 | "این منو بار پایین خیلی بد طراحی شده"؛ "فضای خالی و دیزاین اصلا کاربردی نیستن" | F5, F6: a decorative shape is not a phone menu (level icons, one raised action); a list row wider than its text needs a picture or a fact on the other side |
+| 12-24 | AI platform v2: 3D planets, hero on every page | "سنگین کنیم الکی… حواس کاربر پرت بشه" | F16 |
+| 12-24 | settings and admin as plain rows | "نه بخش بندی درستی داری نه از کارت ها و آیکون های مربوط" | F16, F17 |
+| 12-25 | settings home: text-only cards, a wide empty one | "فضا های خالی بی هدف خیلی زیادی" | F5, F17 |
+| 12-25 | icons without hover or touch motion | "انیمیشن و ترنزیشن جذابی نداره" | F18 |
+| 12-25 | sign-in page | "صفحه ورود هم ضعیفه بهترش" | `product-ui.md` §12 |
+| 12-25 | default scrollbars in app and docs | "متناسب با دیزاین صفحه باشه" | F20 |

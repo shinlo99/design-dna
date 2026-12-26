@@ -21,13 +21,21 @@ Self-host it for production. Estedad's tabular figures are wide: turn `tnum` off
 | instrument | Doto:wght@400..900 & Geist+Mono & Inter+Tight:wght@400..800 | Vazirmatn |
 | mono-soft | Montserrat:wght@400..800 & Manrope | Vazirmatn |
 | orbital-hud | Inter:wght@300..800 & JetBrains+Mono | Vazirmatn |
+| quiet-workspace | (the Persian faces carry the Latin) | Markazi+Text:wght@400..700 + Estedad; `.dots`: Handjet:wght@300..700 & IBM+Plex+Sans+Arabic:wght@400;500;600;700 |
 
 Example: `<link href="https://fonts.googleapis.com/css2?family=Sora:wght@300..700&family=Inter:wght@400..700&family=Vazirmatn:wght@300..900&display=swap" rel="stylesheet">`
 
 ## Added 2026-12-17 (Nava)
 - HUD / numerals: **Oxanium**, **Chakra Petch**, **Bahnschrift** (Windows, condensed bold oblique), **Geist Mono**.
-  Pixel/arcade: **Silkscreen**, **Handjet**, Doto. These lack Persian digits → Latin digits by design.
+  Pixel/arcade: **Silkscreen**, Doto. These lack Persian digits → Latin digits by design. (Corrected 2026-12-26: **Handjet**
+  has Persian letters *and* digits: a pixel face for Persian headings, at 40px and more.)
 - Windows UI: **Segoe UI Variable** (Display/Text). Win10 lacks some icon codepoints → vector icons.
 - Persian variety by role (not Vazirmatn everywhere): Vazirmatn 800–900 (strong), **Lalezar** (playful), **Noto Kufi
   Arabic** (geometric/gamer), Estedad (clean). Poppins needs a vertical offset in custom drawing.
 - Always bundle, check glyph coverage (Persian, minus, decimal, degree), tabular nums for live values.
+
+## Added 2026-12-26 (Rayka AI)
+- **Markazi Text** (warm, bookish headings; small on its body, set it larger and tighter), **Handjet** (dotted headings), **Parastoo** (reading).
+- **IBM Plex Sans Arabic**: its Persian zero is a dot that vanishes in small text. Take digits from Estedad with `unicode-range: U+06F0-06F9,
+  U+066A-066C` (done in `quiet-workspace.css`).
+- Judge Persian fonts side by side with real sentences, digits, «‌» and small sizes, never by their specimen.

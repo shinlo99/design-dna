@@ -1,12 +1,12 @@
 # Style families
 
-Nine families distilled from the approved gallery. Each entry: mood, when to pick it, palette, type,
+Ten families: nine distilled from the approved gallery, one (quiet-workspace) from an accepted build. Each entry: mood, when to pick it, palette, type,
 layout, signature components, art direction, motion, do/don't, and the gallery files to look at.
 Tokens for each live in `assets/tokens/<id>.css`. Look at the listed gallery images (Read tool) before
 building — the words here are a summary, the images are the truth.
 
 Contents: 1 twilight-vista · 2 clay-diorama · 3 sticker-pop · 4 crimson-collectible · 5 retro-pixel ·
-6 aurora-bento · 7 instrument · 8 mono-soft · 9 orbital-hud
+6 aurora-bento · 7 instrument · 8 mono-soft · 9 orbital-hud · 10 quiet-workspace (app screens)
 
 ---
 
@@ -271,6 +271,34 @@ staggered springs; on hover the ring segment highlights.
 
 ---
 
+## 10. quiet-workspace — calm app frame, one hue per page
+Gallery: 19 (settings home), 20 (home, light and dark), 21 (coding session), 22 (sign-in), 23 (all hues on a phone)
+
+**Mood**: calm, precise, warm. **Pick for**: AI chat and coding tools, SaaS apps, settings, admin panels, dashboards people live in all day.
+Read `product-ui.md` with it. For the landing page of the same product take another family and share accent and logo.
+
+**Palette**: cool paper `#f5f6f4`, surface `#fff`, ink `#191c1a`, muted `#5c635f`, accent ember `#c5410f`; dark `#171a18` / `#202422` / `#f2703a`.
+Variant `.dots`: sand `#f6f0e5`, accent `#cc3208`; dark `#191613` / `#ff6330`. Page hues blue, ember, teal, jade, rose, gold, slate, ink, plum as
+classes `h-*`; in the dark they are mixed down by themselves.
+
+**Type**: headings "Markazi Text" 600 (small on its body: set it ~15% larger), UI "Estedad". `.dots`: headings "Handjet", UI "IBM Plex Sans
+Arabic" with digits of Estedad. Long reading: "Parastoo" as a choice of the person.
+
+**Layout**: side menu 284px (drawer on phones) · reading column ≤ 740px · side panel for results · settings 216px menu + 800px page.
+Radii 6/10/14/20/28, type 12/13/14/16/18/22/28/40.
+
+**Signature components** (`workspace.css`): tall and slim hero with facts, state cards with live pictures, flooding hue, card → hero, sliding pill,
+docked question above the writing box, outlines while loading, scrollbars per skin.
+
+**Art**: flat scenes of 4–8 shapes on a 240×200 sheet, colours by role (tint, shade, paper, odd one out); planets for one skin, the same list
+sampled as halftone dots for the other. No texture, no gradient, no glow. The mark is the only thing that moves while working.
+
+**Motion**: `hot` answers, ink-drawn icons, 420 ms sliding pill, 520 ms card → hero, 160 ms exits. Work screens move only when work happens.
+
+**Don't**: a hero in the conversation, orange on every button, more than one accent area per screen, tabs on an arc.
+
+---
+
 ## Choosing quickly
 
 | Brief says… | Family |
@@ -281,9 +309,10 @@ staggered springs; on hover the ring segment highlights.
 | NFT, drop, gaming, launch, dramatic product | crimson-collectible |
 | studio, indie, nostalgic, community | retro-pixel |
 | productivity, habits, fitness, learning, personal growth | aurora-bento |
-| AI agents, IoT, monitoring, devtools, telemetry, trading | instrument |
+| wall dashboards for AI agents, IoT, monitoring, telemetry, trading | instrument |
 | mobile utility, tasks, device companion, minimal | mono-soft |
 | launcher, hub, space/science, showcase hero | orbital-hud |
+| chat, coding tool, SaaS app, settings, admin, billing | quiet-workspace |
 
 Blending: allowed as **base family + one borrowed motif** (e.g. aurora-bento base with an orbital-hud
 ring around the avatar; instrument tiles with a twilight landscape tile). Never blend two palettes.

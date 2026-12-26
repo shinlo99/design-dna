@@ -169,6 +169,16 @@ Physical, interruptible, 60fps. Rules:
 - Rotating `hudArc`s: put them in `.hud-wrap` (or keep `overflow-x: clip` from `_base.css`) — a rotated
   square SVG grows its bounding box and causes sideways scroll on mobile.
 
+## Added 2026-12-26 (app screens)
+- Copy `workspace.css` + `workspace.js` beside the tokens: `morph`, `hot`, `heroTravel`, `glide`, `booted`, `bones`, `shares`. In React the
+  keyed redraw exists already; port `hot`, the card → hero and the exits.
+- Size parts by **container queries**, not by the window: the same card stands in a page, a panel and a dialog.
+- Fixed heights for canvases in grids: `height:0; flex:1 1 0`, or their own size inflates the tile.
+- Hidden bars: `scrollbar-gutter: stable`, or centred content jumps when a page grows.
+- A `view-transition-name` makes a stacking context: give the writing box a z-index, or lists shine through it.
+- Webview apps: links to payment and files open outside; device back closes the topmost layer first.
+- Verified by scripts: `scripts/shots.mjs` (matrix + sheet), `scripts/css-dupes.mjs`, `scripts/spacing-audit.js`.
+
 ## Pointers (added 2026-12-17)
 Spacing audit: `scripts/spacing-audit.js`. Springs: `assets/components/spring.js`. Native/overlay/Electron:
 `native-desktop.md`. Motion tokens and budgets: `lessons.md` §6.

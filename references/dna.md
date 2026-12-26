@@ -4,6 +4,11 @@ Read this before any build. The style families differ in palette and voice, but 
 designs for the same underlying reasons. A page that copies a family's colors but misses these
 reads as generic; a page that nails these in any palette reads as "theirs".
 
+## 0. First: what kind of surface is it? (added 2026-12-26)
+
+show (landing, launch) · work (chat, editor) · page (settings, admin) · gate (sign-in) · read (docs). §1, §5, §7, §8 and §10 below are
+written for **show** pages. On the other types `product-ui.md` decides: a work screen has *no* focal artwork, and that is right.
+
 ## 1. One art piece carries the page
 
 Every approved design has a **focal artwork**: a dusk mountain landscape inside a circle, a 3D desert
@@ -139,6 +144,16 @@ claim smooth from a still. `lessons.md` §6, `native-desktop.md` §2.
 
 If a reference exists, the draft is compared side by side and must beat it; concepts are animated, genuinely different,
 in every required mode. `lessons.md` §11.
+
+## 19. Pictures say the state (added 2026-12-26)
+
+In an app, art earns its place by telling something true now: the ring is really 82 % full, the small window shows the chosen theme. Flat 2D,
+one scene list per product, a hue per page. Decoration that says nothing is noise on a work screen.
+
+### Anti-DNA additions (2026-12-26)
+Textured 3D or a hero inside a conversation; words on one side of a wide box and nothing on the other; a phone menu on an arc; `:hover` without
+touch; default scrollbars, selects or time pickers; whole-page redraws that make switches jump; exits in zero frames; full-strength hue slabs
+in the dark; a chosen side nobody can see; more than three ways to show "chosen"; percents that do not add up; fixing only the pointed-at page.
 
 ### Anti-DNA additions (2026-12-17)
 Text touching a frame; labels off-centre by > 1 px; oversized or crowded icons; halo/dot around the active icon;

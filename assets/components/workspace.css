@@ -1,0 +1,101 @@
+/* Parts for app screens (settings, admin, chat, tools). Needs _base.css + quiet-workspace.css (or any family that
+   defines the same names). All classes start with ws- so they cannot collide with a project's own short names.
+   Behaviour is in workspace.js: `hot` = under the mouse, a finger or the keyboard. */
+
+/* ---- start and pages ---- */
+:root[data-booting] * { transition: none !important; }                    /* set before first paint, removed two frames after it */
+[hidden] { display: none !important; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+::selection { background: color-mix(in oklab, var(--accent) 24%, transparent); }
+
+/* ---- scrollbars: part of the design, on every page, menu, dialog and code box ---- */
+@media (hover: hover) and (pointer: fine) {
+  @supports selector(::-webkit-scrollbar) {
+    ::-webkit-scrollbar { width: 12px; height: 12px; background: transparent; }
+    html::-webkit-scrollbar { background: var(--bg); }
+    ::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+    ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
+    ::-webkit-scrollbar-thumb { min-height: 44px; min-width: 44px; border: 3.5px solid transparent; border-radius: 99px; background: var(--sb, var(--track)) content-box; }
+    ::-webkit-scrollbar-thumb:hover { border-width: 2.5px; background-color: var(--muted); }
+    ::-webkit-scrollbar-thumb:active { border-width: 2.5px; background-color: var(--accent); }
+    .dots ::-webkit-scrollbar-thumb { border-radius: 0; border-width: 3px; background: radial-gradient(circle, var(--sb, var(--track)) 2.3px, transparent 2.8px) center / 6px 7px content-box; }
+    dialog::-webkit-scrollbar-track { margin-block: 16px; }               /* round corners do not cut it off */
+    /* A menu shows its bar only under the pointer. A variable is needed: :hover on the host does not restyle the thumb by itself. */
+    .ws-menu { --sb: transparent; } .ws-menu:is(:hover, :focus-within) { --sb: var(--track); }
+  }
+  @supports not selector(::-webkit-scrollbar) { * { scrollbar-width: thin; scrollbar-color: var(--track) transparent; } }
+}
+.ws-scroll { overflow-y: auto; scrollbar-gutter: stable; overscroll-behavior: contain; }
+
+/* ---- hero: tall on the first page of a section, slim (one line) on its sub-pages, while searching and selecting ---- */
+.ws-page { container-type: inline-size; }
+.ws-hero { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 14px 24px; align-items: center; min-height: 196px; padding: 24px 28px;
+  background: var(--kb); color: var(--ki); border-radius: var(--r4); overflow: hidden; }
+.ws-hero p { margin: 0; max-width: 52ch; text-wrap: pretty; }
+.ws-hero h2 { margin: 6px 0 0; font: 600 clamp(var(--f7), 4cqw, var(--f8)) / 1.3 var(--font-display); text-wrap: balance; overflow-wrap: anywhere; }
+.ws-hero .ws-eyebrow { display: flex; align-items: center; gap: 9px; font-weight: 600; font-size: var(--f3); }
+.ws-hero :focus-visible { outline-color: var(--ki); }
+.ws-hero__art { width: 188px; } .ws-hero__art svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ws-hero__art [data-d] { translate: calc(var(--mx, 0) * var(--d, 1) * 9px) calc(var(--my, 0) * var(--d, 1) * 7px); transition: translate .5s var(--ease-out); }
+.ws-stats { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 24px; margin: 0; padding-top: 12px; border-top: 1.5px solid color-mix(in oklab, var(--ki) 24%, transparent); }
+.ws-stats dt { font-size: var(--f3); font-weight: 500; } .ws-stats dd { margin: 0; font: 600 var(--f7) / 1.35 var(--font-display); font-variant-numeric: tabular-nums; }
+.ws-hero--slim { min-height: 76px; padding: 12px 20px; border-radius: var(--r3); } .ws-hero--slim h2 { margin: 0; font-size: var(--f6); } .ws-hero--slim .ws-hero__art { width: 72px; margin-block: -8px; } .ws-hero--slim :is(.ws-stats, .ws-eyebrow) { display: none; }
+
+/* ---- cards: icon tile + words on one side, a live picture of the state on the other. Never one side empty. ---- */
+.ws-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; margin-top: 14px; }
+.ws-card { position: relative; isolation: isolate; display: grid; grid-template: auto 1fr / auto minmax(0, 1fr) auto; gap: 12px 14px; align-content: space-between; min-height: 132px; padding: 18px 20px; overflow: hidden;
+  background: var(--surface); color: inherit; text-decoration: none; border: 1px solid var(--line); border-radius: var(--r3); transition: border-color .25s, translate .4s var(--spring-snappy), box-shadow .3s; }
+.ws-card b { display: block; font-weight: 600; font-size: var(--f4); overflow-wrap: anywhere; } .ws-card small { display: block; color: var(--muted); font-size: var(--f3); line-height: 1.6; }
+.ws-card :is(b, small, .ws-card__pic) { transition: color .3s; }
+.ws-card__text { grid-column: 1 / -1; align-self: end; } .ws-card__pic { grid-column: 3; grid-row: 1; color: var(--kx); }
+.ws-tile { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border-radius: var(--r2); background: var(--kt); color: var(--kx); transition: background-color .3s, color .3s, scale .45s var(--spring-snappy), rotate .45s var(--spring-snappy); }
+.ws-tile svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* One answer for the mouse, a finger and the keyboard: the hue floods out of the icon, and the icon draws itself again. */
+.ws-card--flood::before { content: ""; position: absolute; inset: -1px; z-index: -1; background: var(--kb); clip-path: circle(0 at 42px 42px); transition: clip-path .6s var(--ease-out); }
+[dir="rtl"] .ws-card--flood::before { clip-path: circle(0 at calc(100% - 42px) 42px); }
+.ws-card--flood:is(.hot, .hit)::before { clip-path: circle(150% at 42px 42px); } [dir="rtl"] .ws-card--flood:is(.hot, .hit)::before { clip-path: circle(150% at calc(100% - 42px) 42px); }
+.ws-card.hot { translate: 0 -4px; border-color: var(--track); box-shadow: 0 18px 30px -22px var(--shade); }
+.ws-card--flood:is(.hot, .hit) :is(b, small, .ws-card__pic) { color: var(--ki); } .ws-card--flood:is(.hot, .hit) .ws-tile { background: color-mix(in oklab, var(--ki) 18%, var(--kb)); color: var(--ki); }
+.ws-card.hot .ws-tile { scale: 1.07; rotate: -4deg; } .hot > .ws-tile svg * { animation: ws-ink .75s var(--ease-out); }
+@keyframes ws-ink { from { stroke-dasharray: 80; stroke-dashoffset: 80; } to { stroke-dasharray: 80; stroke-dashoffset: 0; } }
+
+/* The card grows into the hero of its page (heroTravel in workspace.js). */
+:root[data-hero] .ws-hero { view-transition-name: hero; }
+::view-transition-group(hero) { animation-duration: .52s; animation-timing-function: var(--ease-out); border-radius: var(--r4); overflow: clip; }
+::view-transition-old(hero), ::view-transition-new(hero) { width: 100%; height: 100%; object-fit: cover; mix-blend-mode: normal; }
+::view-transition-old(hero) { animation: none; } ::view-transition-new(hero) { animation: ws-fade .3s .08s both; } @keyframes ws-fade { from { opacity: 0; } }
+
+/* ---- three ways to show "chosen", and no fourth ---- */
+/* 1. a few choices: a raised pill that slides */
+.ws-seg { position: relative; isolation: isolate; display: inline-flex; padding: 4px; border-radius: var(--r2); background: var(--soft); }
+.ws-seg > button { min-height: 36px; padding: 4px 16px; border: 0; border-radius: var(--r1); background: none; color: var(--muted); font: 500 var(--f3) / 1.4 var(--font-body); cursor: pointer; }
+.ws-seg > [aria-pressed="true"] { color: var(--text); font-weight: 600; }
+.ws-seg::before { content: ""; position: absolute; z-index: -1; left: 0; top: 4px; bottom: 4px; width: var(--w, 0); translate: var(--x, 0) 0; border-radius: var(--r1); background: var(--raise); box-shadow: 0 2px 6px -3px var(--shade); transition: translate .42s var(--spring-snappy), width .42s var(--spring-snappy); }
+.ws-seg.ws-first::before { transition: none; }
+/* 2. navigation: a quiet ground, weight, the icon in its hue */
+.ws-nav a { display: flex; align-items: center; gap: 13px; min-height: 44px; padding: 0 14px; border-radius: var(--r2); color: var(--muted); font-weight: 500; text-decoration: none; }
+.ws-nav a[aria-current] { background: var(--hover); color: var(--text); font-weight: 600; } .ws-nav a[aria-current] svg { color: var(--accent); }
+/* 3. a choice with a picture: tint and a 2px line */
+.ws-opt { padding: 14px; border: 0; border-radius: var(--r2); background: var(--soft); color: var(--text); font: 600 var(--f3) / 1.5 var(--font-body); cursor: pointer; }
+.ws-opt[aria-pressed="true"] { background: var(--kt); box-shadow: inset 0 0 0 2px var(--km); }
+
+/* ---- what opens also leaves: 160 ms out, never zero frames ---- */
+dialog.ws-dialog { padding: 24px; border: 1px solid var(--line); border-radius: var(--r4); background: var(--surface-2); color: var(--text); width: min(560px, calc(100vw - 32px)); max-height: min(720px, calc(100dvh - 32px)); overflow-y: auto; }
+dialog.ws-dialog::backdrop { background: var(--scrim); }
+dialog.ws-dialog, dialog.ws-dialog::backdrop { transition: opacity .16s, translate .16s var(--ease-out), display .16s allow-discrete, overlay .16s allow-discrete; }
+dialog.ws-dialog:not([open]), dialog.ws-dialog:not([open])::backdrop { opacity: 0; } dialog.ws-dialog:not([open]) { translate: 0 8px; }
+@starting-style { dialog.ws-dialog[open], dialog.ws-dialog[open]::backdrop { opacity: 0; } dialog.ws-dialog[open] { translate: 0 12px; } }
+
+/* ---- waiting: the page in outline, only after 150 ms, so that nothing jumps ---- */
+.ws-bones { animation: ws-fade .2s .15s backwards; } .ws-bones i { display: block; height: 12px; border-radius: var(--r0); background: var(--soft); animation: ws-breath 1.4s ease-in-out infinite alternate; }
+@keyframes ws-breath { to { opacity: .5; } }
+
+/* ---- fields: the browser's own look never shows ---- */
+.ws-field { width: 100%; min-height: 48px; padding: 8px 14px; border: 1.5px solid var(--line); border-radius: var(--r2); background: var(--surface); color: var(--text); font: 500 var(--f4) / 1.5 var(--font-body); }
+.ws-field:focus { outline: 0; border-color: var(--accent); } select.ws-field { appearance: none; padding-inline-end: 40px; background: var(--surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 18 18' fill='none' stroke='%23808780' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='m4 7 5 5 5-5'/%3E%3C/svg%3E") no-repeat right 14px center / 18px; } [dir="rtl"] select.ws-field { background-position: left 14px center; }
+
+@container (max-width: 600px) { .ws-hero { padding: 24px; gap: 16px 10px; } .ws-hero__art { width: min(38cqw, 150px); } .ws-stats { gap: 12px; } .ws-stats dd { font-size: var(--f6); } .ws-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .ws-cards > .ws-wide { grid-column: 1 / -1; } .ws-card { padding: 15px; } .ws-card__pic svg { width: 62px; height: auto; } }
+@media (pointer: coarse) { .ws-seg > button { min-height: 44px; } }
+/* The person's own switch stops everything, like the one of the system. */
+:root[data-still="1"] *, :root[data-still="1"] *::before, :root[data-still="1"] *::after { animation: none !important; transition: none !important; }

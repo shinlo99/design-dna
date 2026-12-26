@@ -1,0 +1,56 @@
+/* 10. quiet-workspace: gallery 19-23. Calm app frame for chat, coding, settings and admin (+ .dots, the dotted sibling).
+   Set data-theme="light|dark" on <html> before the first paint. Import _base.css first, then this, then workspace.css. */
+:root {
+  /* One scale for corners and one for type. Never write a radius or a size outside of it. */
+  --r0: 6px; --r1: 10px; --r2: 14px; --r3: 20px; --r4: 28px;            /* chip · row · button and field · card · hero and dialog */
+  --fz: 16px; --f1: 12px; --f2: 13px; --f3: 14px; --f4: 16px; --f5: 18px; --f6: 22px; --f7: 28px; --f8: 40px;
+
+  --bg: #f5f6f4; --bg-page: var(--bg); --side: #eceeeb; --surface: #fff; --surface-2: #fff; --soft: #e9ebe8; --hover: #dfe2de;
+  --text: #191c1a; --muted: #5c635f; --line: #dde1dc; --track: #b3bab5;
+  --accent: #c5410f; --accent-2: #a6350a; --on-accent: #fff; --support: #1b7753;
+  --accent-grad: linear-gradient(90deg, #c5410f, #e3702f);
+  --raise: var(--surface);                                               /* the chosen side of a segmented control */
+  --shade: rgba(25, 32, 28, .2); --scrim: rgba(24, 30, 27, .38); --paper: #fffaf1;
+  --radius-card: var(--r3); --radius-pill: 999px; --shadow-card: 0 10px 26px -20px var(--shade);
+  --font-fa: "Estedad", "Vazirmatn", sans-serif;
+  --font-body: var(--font-fa); --font-label: var(--font-fa); --font-display: "Markazi Text", var(--font-fa);
+}
+:root[data-theme="light"] { color-scheme: light; }
+:root[data-theme="dark"] { color-scheme: dark;
+  --bg: #171a18; --side: #111412; --surface: #202422; --surface-2: #262a28; --soft: #292e2b; --hover: #222724;
+  --text: #ecefec; --muted: #a0a8a3; --line: #2f3531; --track: #59615c;
+  --accent: #f2703a; --accent-2: #ff8a58; --on-accent: #1f0a02;
+  --raise: #3a423e;                                                      /* --surface here is as dark as the track: 1.04:1, invisible */
+  --shade: rgba(0, 0, 0, .55); --scrim: rgba(0, 0, 0, .58);
+}
+
+/* The dotted sibling: warm sand, Handjet headings, dotted pictures. */
+@font-face { font-family: "Fa Digits"; font-weight: 100 900; font-display: swap; unicode-range: U+06F0-06F9, U+066A-066C;
+  src: url("https://cdn.jsdelivr.net/gh/aminabedi68/Estedad@master/fonts/webfonts/Estedad%5Bwght%5D.woff2") format("woff2"); }
+:root.dots {
+  --bg: #f6f0e5; --side: #ede4d4; --surface: #fffbf3; --surface-2: #fffbf3; --soft: #ebe1d0; --hover: #e1d5c1;
+  --text: #201b15; --muted: #685e50; --line: #e2d7c4; --track: #bcae98; --accent: #cc3208; --accent-2: #ab2804;
+  --shade: rgba(70, 48, 20, .22); --scrim: rgba(50, 36, 18, .4);
+  /* The Persian zero of Plex Arabic is a dot that disappears in small text, so digits come from another face. */
+  --font-fa: "Fa Digits", "IBM Plex Sans Arabic", "Vazirmatn", sans-serif; --font-display: "Handjet", "IBM Plex Sans Arabic", sans-serif;
+}
+:root.dots[data-theme="dark"] {
+  --bg: #191613; --side: #120f0d; --surface: #231f1b; --surface-2: #292420; --soft: #2d2823; --hover: #262119;
+  --text: #f3ece1; --muted: #aba190; --line: #332d27; --track: #645a4e; --accent: #ff6330; --accent-2: #ff7f54; --on-accent: #200a02;
+  --raise: #423a33; --shade: rgba(0, 0, 0, .55); --scrim: rgba(0, 0, 0, .6);
+}
+
+/* One hue per page or section, as a class on whatever holds it. Everything else is derived:
+   --k hue · --ki ink on it · --kb hero ground · --kt tint for icon tiles · --kx hue as text · --km hue as a line or meter · --pop the odd spot */
+.h-blue { --k: #2f5fd0; --pop: #ffb84d; } .h-ember { --k: #c0400f; --pop: #ffc552; } .h-teal { --k: #0b7083; --pop: #ff9d60; }
+.h-jade { --k: #1b7753; --pop: #ffce57; } .h-rose { --k: #b5345d; --pop: #ffc46d; } .h-gold { --k: #e3a524; --pop: #c0400f; }
+.h-slate { --k: #47566a; --pop: #f4a564; } .h-ink { --k: #262c2a; --pop: #f2703a; } .h-plum { --k: #63479f; --pop: #ffc552; }
+:root, :is(.h-blue, .h-ember, .h-teal, .h-jade, .h-rose, .h-gold, .h-slate, .h-ink, .h-plum) { --ki: #fff; --kb: var(--k, var(--accent));
+  --kt: color-mix(in oklab, var(--k, var(--accent)) 13%, var(--surface));
+  --kx: color-mix(in oklab, var(--k, var(--accent)) 88%, #000); --km: var(--k, var(--accent)); }
+:root .h-gold { --ki: #241800; --kx: #7d5400; }
+/* In the dark a full-strength slab is the brightest thing on the screen: it is mixed down, and its ink turns light. */
+:root[data-theme="dark"], :root[data-theme="dark"] :is(.h-blue, .h-ember, .h-teal, .h-jade, .h-rose, .h-gold, .h-slate, .h-ink, .h-plum) { --ki: #f3efe6;
+  --kb: color-mix(in oklab, var(--k, var(--accent)) 58%, #101311);
+  --kt: color-mix(in oklab, var(--k, var(--accent)) 34%, var(--surface));
+  --kx: color-mix(in oklab, var(--k, var(--accent)) 42%, #fff); --km: color-mix(in oklab, var(--k, var(--accent)) 72%, #fff); }

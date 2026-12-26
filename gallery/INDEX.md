@@ -20,3 +20,10 @@
 | 16 | 16-mono-task-mobile.png | mono-soft | dark header card with wave lines, date strip pill, vertical timeline, avatar stack |
 | 17 | 17-orbital-menu-mobile.webp | orbital-hud (.photo) | big circle cut by the edge, menu items along an arc, blurred photo backdrop |
 | 18 | 18-orbital-hud-lacerta.webp | orbital-hud | concentric plates/arcs around a textured circle, label flag, tiny mono data |
+| 19 | 19-quiet-settings-home.webp | quiet-workspace | hero that says the state, cards with live pictures and their own hue |
+| 20 | 20-quiet-home-light-dark.webp | quiet-workspace | the quiet home: mark, greeting, writing box, chips; desktop light, phone dark (.dots) |
+| 21 | 21-quiet-code-session.webp | quiet-workspace (.dots) | changes on one side, talk on the other, the permission question docked above the box |
+| 22 | 22-quiet-signin.webp | quiet-workspace | one question; the lamps on the ring light with each digit |
+| 23 | 23-quiet-hues-phone.webp | quiet-workspace | fourteen pages on a phone: one hue each, light and dark, no two alike |
+
+19–23 are own builds the user accepted by going on with them (2026-12-24 → 26), not references they sent. 01–18 weigh more.

@@ -41,5 +41,7 @@ family and what worked. Read the log at the start of every build: it overrides f
 ## Reaction → rule protocol (added 2026-12-17)
 When the user reacts ("چسبیده", "خشکه", "آشغاله", red-marked screenshot): (1) crop/zoom the marked region and find the
 real cause (measure it), (2) fix the instance, (3) state the rule it breaks, (4) add it to `lessons.md` under the matching
-failure pattern (F1–F15) and a dated row in §14, plus `taste-log.md`, (5) re-capture the same region as proof.
+failure pattern (F1–F21, or a new one) and a dated row in §14, plus `taste-log.md`, (5) re-capture the same region as proof.
+(6) look for the same fault on every page of that kind (F17) and list what you found.
+Mark the source of a new rule: said by the user, measured, or your own judgement. Do not log "approved" when they only went on.
 Same complaint twice = the previous rule was too weak: tighten the number in the rule, not just the instance.

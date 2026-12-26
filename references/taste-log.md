@@ -13,6 +13,11 @@ override family defaults.
   feature tour cut by the left edge where every node has a working demo; light + dark with circular
   view-transition toggle; no glow. Use as the reference build for landing pages.
 
+- 2026-12-24 → 26 · quiet-workspace · Rayka AI platform v3 (gallery 19–23). The user replaced the public version with it and told me to build
+  the real app from it, then asked for the page level, hover motion and sign-in on top; those rounds were not criticised again. That is
+  acceptance by going on, not explicit praise. What carried it: Claude's apps as reference, a quiet chat, one hue and one flat scene per
+  page, cards that show their state, card → hero, two skins from one structure. Use as the reference build for app screens.
+
 ## Rejected
 <!-- 2026-12-08 · what was rejected · why (user's words) -->
 - 2026-12-09 · Tavern Roll landing v1 (twilight-vista, dark plum + amber, glowing portal, embers, bloom on
@@ -20,7 +25,31 @@ override family defaults.
   used; no light mode; "extra and excessive lights made the work look weaker"; the UX must be multi-step
   and lead the person toward one call to action; what is built must always interact with the audience.
 
+- 2026-12-24 · AI platform "مدار / تابلو" v1 · user: the phone menu of مدار
+  (five tilted plates on an arc) is "خیلی بد طراحی شده"; empty space and sections "اصلا کاربردی نیستن". They asked for
+  cards, attractive heroes, animations, transitions and loading screens on every page, checked by me, not only
+  where they pointed. Cause: one pale card repeated everywhere, text on one side and nothing on the other.
+
+- 2026-12-24 · AI platform "مدار / تابلو" v2 (textured WebGL planets, a hero scene on every page, picture cards) · user: take
+  the Claude desktop, Android and Claude Code apps as the reference; not everything on one page; information
+  summarised; a quiet chat screen; replace textured 3D with flat or 2D ("نمیخوایم برنامه رو سنگین کنیم الکی یا
+  حواس کاربر از اصل کار پرت بشه"); inventive Persian fonts are welcome if beauty and legibility come together.
+  For assistant and chat products: calm frame first, detail behind one tap, one small moving mark.
+
+- 2026-12-24 · AI platform settings and admin pages (plain rows with hairlines, underlined tabs) · user: no proper
+  sectioning, no cards, no fitting icons; redo every page of that level with cards, hero sections and icons, still simple
+  and smooth. "Calm" is for the chat screen; settings and admin pages still need a hero, a hue and cards of their own.
+
+- 2026-12-25 · same settings home with text-only cards, one of them full width · "فضا های خالی بی هدف خیلی زیادی توشه", and icons without
+  motion under the mouse or finger. Fixed with live pictures of the state and one `hot` answer for mouse, touch and keyboard.
+- 2026-12-25 · sign-in page: a plain form · "ضعیفه". Redone full screen, the digits light the art.
+- 2026-12-25 · default grey scrollbars in app and docs (marked with red arrows) · must match the page.
+
 ## Standing preferences
+- 2026-12-24 · **Loudness by surface.** Work screens calm, flat and light; settings and admin with hero, hue and cards; big art only on show pages.
+- 2026-12-24 · **A screenshot is a sample.** They expect every page of the same kind to be found and fixed without being asked.
+- 2026-12-25 · **What the person sees while the machine works matters most to them** ("نمایش انیمیشن‌ها برام خیلی مهمه"): real events, live.
+- 2026-12-24 · Pinterest and other sources may be searched for ideas without asking; inventive Persian fonts are welcome if legible.
 - 2026-12-08 · Initial gallery of 18 references approved (gallery 01–18).
 - Very smooth, spring-based, vsync-paced motion is a hard requirement (from earlier projects: the user
   compared their app to Nusa's settings window and said smooth animation matters a lot to them).

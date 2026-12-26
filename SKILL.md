@@ -1,14 +1,14 @@
 ---
 name: design-dna
-description: The user's personal design taste, distilled from designs they approved — use it to design and build any app, website, dashboard, landing page, mobile screen, or UI component in their style, and to grow the style library when they send new reference designs. Also for native/desktop UI (Rust/Direct2D/Electron overlays, notch/island/HUD/tray popups), Telegram mini-apps, game HUDs and mascots. Trigger whenever the user asks to design, build, redesign, restyle or "make beautiful" any UI (web, mobile, Electron/desktop, Next.js, React, HTML), asks for a dashboard/landing/portfolio/shop/app screen, says "in my style", "طراحی کن", "دیزاین", "ظاهرش رو خوشگل کن", "UI بساز", "سایت بساز", "اپ بساز", or sends design screenshots saying they like them / want them added to their style. Prefer this over generic frontend-design skills for this user's projects.
+description: The user's personal design taste, distilled from designs they approved — use it to design and build any app, website, dashboard, landing page, mobile screen, or UI component in their style, and to grow the style library when they send new reference designs. Also for app screens (chat, coding tools, settings, admin, sign-in, billing, docs), promo films made with code, and native/desktop UI (Rust/Direct2D/Electron overlays, notch/island/HUD/tray popups), Telegram mini-apps, game HUDs and mascots. Trigger whenever the user asks to design, build, redesign, restyle or "make beautiful" any UI (web, mobile, Electron/desktop, Next.js, React, HTML), asks for a dashboard/landing/portfolio/shop/app screen, says "in my style", "طراحی کن", "دیزاین", "ظاهرش رو خوشگل کن", "UI بساز", "سایت بساز", "اپ بساز", or sends design screenshots saying they like them / want them added to their style. Prefer this over generic frontend-design skills for this user's projects.
 ---
 
 # Design DNA
 
 Build UIs that look like the designs this user has approved, at the level of the gallery — not
-generic, not "nice SaaS". The library has nine style families (dusk landscape HUDs, clay dioramas,
+generic, not "nice SaaS". The library has ten style families (dusk landscape HUDs, clay dioramas,
 neon sticker pop, crimson collectible noir, retro pixel, aurora bento, dot-matrix instruments,
-monochrome soft mobile, orbital HUD) and a shared DNA that runs under all of them.
+monochrome soft mobile, orbital HUD, quiet workspace for app screens) and a shared DNA that runs under all of them.
 
 Two modes. Decide which one from the request:
 - **BUILD** — the user wants a UI made or restyled.
@@ -20,7 +20,9 @@ Two modes. Decide which one from the request:
 | file | read when |
 |---|---|
 | `references/dna.md` | every build — the shared principles and anti-patterns |
-| `references/lessons.md` | **every build** — the 15 failure patterns the user already corrected (spacing, centring, icons, overlap, hero, light, fonts, motion, mascot…) with measurable checks |
+| `references/lessons.md` | **every build** — the 21 failure patterns already corrected (spacing, centring, icons, overlap, hero, light, fonts, motion, mascot, loudness, redraw…) with measurable checks |
+| `references/product-ui.md` | **every app screen**: chat, tools, settings, admin, sign-in, billing, docs. Wins over `dna.md` there |
+| `references/promo-film.md` | a promo or product video |
 | `references/native-desktop.md` | native/overlay/Electron UI: layered windows, frame loop, text, harness, proof |
 | `references/families.md` | every build — pick a family, then read only its section |
 | `references/taste-log.md` | every build — the user's latest reactions; override defaults |
@@ -31,7 +33,10 @@ Two modes. Decide which one from the request:
 | `assets/tokens/*.css`, `fonts.md` | copy into the project: `_base.css` + one family file |
 | `assets/components/dna.css`, `dna.js` | ready components: rings, dials, arcs, sparklines, segbars, bento, portal, chamfer/clay/window/ticket/torn cards, FAB tabbar, motion helpers |
 | `scripts/landscape.mjs` | procedural layered landscape SVG art (7 presets, seed contact sheet, landmark overlay, parallax-ready) |
-| `scripts/spacing-audit.js` | paste in DevTools/Playwright: reports text on edges, off-centre labels, overlap, overflow, big icons, tight gaps |
+| `scripts/spacing-audit.js` | paste in DevTools/Playwright: reports text on edges, off-centre labels, overlap, overflow, big icons, tight gaps, half-empty cards, invisible chosen states, small targets, bare browser controls, too many radii/sizes |
+| `assets/components/workspace.css`, `workspace.js` | app screens: hero (tall/slim), state cards, card → hero, `hot` for mouse+touch+keys, keyed redraw, sliding pill, scrollbars, dialogs with exits, outlines |
+| `scripts/shots.mjs` | every page × width × theme → one sheet + errors + sideways overflow + audit |
+| `scripts/css-dupes.mjs` | classes styled in more than one file (the usual cause of "it looks broken") |
 | `assets/components/spring.js` | frame-rate-independent spring + reduced-motion helper |
 | `scripts/palette.py` | real hex palette from any image, SVG or HTML page (art you made, or new references) |
 
@@ -40,6 +45,9 @@ Two modes. Decide which one from the request:
 1. **Brief.** Extract product, audience, platform (web / mobile / desktop), the content that must
    appear, language (Persian → RTL by default), and the target project + stack if one exists (read its
    README/package.json/AGENTS.md). Missing details that don't change the design: assume and state them.
+
+   **Name the surface type of each screen** (`product-ui.md` §1): show · work · page · gate · read. It decides how loud the screen may
+   be. On *work* and *read* screens skip step 5 and the funnel of step 7: calm frame, detail behind one tap.
 
 2. **Invent the world.** One or two sentences: what is the story of this product (a ticket to a
    desert, a mission control at dusk, a sketchbook)? Copy, icons and details will come from it.
@@ -73,7 +81,7 @@ Two modes. Decide which one from the request:
 9. **Motion.** Load choreography (art → panels stagger → numbers/arcs), springs on every interaction,
    one slow ambient loop, reduced-motion respected. Smoothness is a hard requirement for this user.
 
-10. **Verify visually.** Run `scripts/spacing-audit.js`, the extended gate (critique 17–30), prove motion with film strip/frame numbers, and check the dark/light × FA/EN × placement matrix.
+10. **Verify visually.** Run `scripts/css-dupes.mjs`, then `scripts/shots.mjs … --audit` over *all* routes and look at the sheet, the extended gate (critique 17–36), prove motion with film strip/frame numbers, and check the dark/light × FA/EN × placement matrix.
     Also: Run it (preview server / browser), screenshot desktop and 390px mobile in light AND dark,
    walk the funnel end to end, go
    through `critique.md`, fix, screenshot again. Do at least one fix pass before reporting.
@@ -84,15 +92,19 @@ Two modes. Decide which one from the request:
 
 ## Principles that matter most
 
-- The art piece is the design. A page without a real focal artwork has failed regardless of polish.
+- Loudness follows the surface. On show and gate pages the art piece is the design, and a page without real focal art has failed. On a
+  work screen the content is the design, and big art has failed.
+- A screenshot from the user is a sample: find and fix every page with the same fault, then list them.
+- Pictures in an app say the present state; no box has words on one side and nothing on the other.
+- Everything pressable answers mouse, finger and keyboard; what opens also leaves; a redraw keeps the elements.
 - One brand accent for chrome (sampled from the art) + one vivid hue per surface/hero; never glow.
 - Numbers are instruments: big value, small unit, tiny tracked label, rings/arcs/segments.
 - Depth and overlap everywhere; nothing is a flat box on a flat page.
 - Persian RTL is done properly (logical properties, mirrored arrows, fa digits, ZWNJ, no
   letter-spaced Persian) — see implementation.md.
 - Light and dark mode, always. Restrained light: no bloom, halos or sparks on UI.
-- A guided multi-step path to one CTA; every section is interactive.
-- Every surface has a hero; space has intent (padding floors, centre by ink); no cards in cards; active icon = colour only; only the canonical mascot; vivid per-surface hue, calm chrome, no bloom.
+- Show pages: a guided multi-step path to one CTA; every section is interactive.
+- Every surface has a hero, except a work screen in use; space has intent (padding floors, centre by ink); no cards in cards; active icon = colour only; only the canonical mascot; vivid per-surface hue, calm chrome, no bloom.
 - Previews for the user are animated, genuinely different, reference-level — never flat mockups.
 - When a family rule and the user's newer feedback disagree, the feedback wins.
 
